@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --page: #fbf7f2;
+  --paper: #fffdfa;
+  --ink: #2e2321;
+  --muted: #786b67;
+  --faint: #a79b96;
+  --line: #e8ddd7;
+  --soft: #f4ece7;
+  --accent: #b43b28;
+  --accent-dark: #8f2d1e;
+  --success: #2f7455;
+  --warning: #a45e13;
+  --shadow-sm: 0 1px 2px rgb(55 31 24 / 5%), 0 8px 24px rgb(55 31 24 / 6%);
+  --shadow-lg: 0 22px 60px rgb(55 31 24 / 13%);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--page);
+  --color-foreground: var(--ink);
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--page);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: #e9b8ad;
+  color: #38201b;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(180 59 40 / 28%);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(rgb(84 52 44 / 3.5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(84 52 44 / 3.5%) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100% - 24px, 1180px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  [data-no-print="true"] {
+    display: none !important;
+  }
+
+  [data-print-root="true"] {
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
