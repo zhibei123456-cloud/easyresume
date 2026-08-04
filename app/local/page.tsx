@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LocalWorkspacePageClient } from "./workspace-client";
+import { LocalWorkspaceLazy } from "./workspace-lazy";
 
 export const metadata: Metadata = {
   title: "本地简历工作台",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function LocalWorkspacePage() {
-  return <LocalWorkspacePageClient />;
+  return <LocalWorkspaceLazy />;
 }
